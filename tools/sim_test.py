@@ -58,7 +58,7 @@ SIM = """(days) => {
   for (let i = 0; i < 3; i++) { window.__setAbs(pc + i * 864e5); c.sim(probe, 0.1); c.endSession(); }
   const S = c.state();
   const hideUnit = { hidden: !!(S.hide[probe] && S.hide[probe] > Date.now()), I: S.hist[probe].I, offeredAfter: c.pick(c.cfg.homeSlots, { home: true, all: true }).some(x => x.v.id === probe) };
-  return { log, sessions, thinking, seenSub, hideUnit, subI: S.subI, hide: Object.keys(S.hide), levels: Object.fromEntries([...new Set(c.catalog.map(v => v.sub))].map(s => [s, c.levelOf(s)])), set: S.set, cfg: c.cfg, shares: Object.fromEntries(c.catalog.map(v => [v.cat, 1])) };
+  return { catalogSize: c.catalog.length, log, sessions, thinking, seenSub, hideUnit, subI: S.subI, hide: Object.keys(S.hide), levels: Object.fromEntries([...new Set(c.catalog.map(v => v.sub))].map(s => [s, c.levelOf(s)])), set: S.set, cfg: c.cfg, shares: Object.fromEntries(c.catalog.map(v => [v.cat, 1])) };
 }"""
 
 fails = []
@@ -127,6 +127,6 @@ hu = R['hideUnit']
 check('a video abandoned three times is hidden and no longer offered', hu['hidden'] and not hu['offeredAfter'], 'interest %.2f' % hu['I'])
 check('a level unlocks after enough finished viewings', any(v >= 2 for v in R['levels'].values()), {k: v for k, v in R['levels'].items() if v > 1})
 uniq = len(set(x['id'] for x in log))
-check('she sees a wide spread of the catalog (60% or more in 3 weeks)', uniq >= 0.6 * 138, '%d of 138 videos' % uniq)
+check('she sees a wide spread of the catalog (60% or more in 3 weeks)', uniq >= 0.6 * R['catalogSize'], '%d of %d videos' % (uniq, R['catalogSize']))
 
 print('\n%d failed' % len(fails)); sys.exit(1 if fails else 0)

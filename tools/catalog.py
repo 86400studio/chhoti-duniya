@@ -74,6 +74,18 @@ add(8,'feelings','en',SSS,[('VvJJeqVo3vk',103,'I Like You','calm')],bonus=2)
 # 9 Treat shelf
 add(9,'treat','hi',VN,[('nLOZFYTAMuM',481,'Vlad and Niki: shapes at the giant house'),('nQA3YP1Qgjo',561,'Vlad and Niki: toy monster truck ride'),('cWBRtXrmJeE',485,'Vlad and Niki: four colours playhouse'),('PVbZJOeszhc',320,'Vlad and Niki: travel stories'),('nqycusOAVMA',536,'Vlad and Niki: fun and useful stories')],energy='lively')
 
+# Batch two: six Hindi and six English videos checked with the live embedded player.
+add(6,'create','en',SSS,[('P65yE_EXLd8',110,'Rock Scissors Paper 1: finger play')],bonus=2)
+add(7,'world','en',SSS,[('RI6UT82cB_E',171,'Here Comes the Fire Truck'),('mmjbF3A30eQ',134,'I Love the Mountains','calm')])
+add(2,'rhymes','en',SSS,[('cAMbqRWqLXQ',169,'Down by the Bay')])
+add(6,'create','en',SSS,[('klDHM_sxYxs',119,'Peanut Butter and Jelly: sandwich actions'),('KP69YPqHquY',132,'Pizza Party: make a pizza')],bonus=2)
+add(8,'routines','hi',CC,[('XEtow52kSmI',291,'Haan Haan School Jao: going to school')])
+add(3,'counting','hi',IB,[('Fm9_M3e_bU8',175,'Ten colourful balls in the bed (Hindi)')],bonus=2)
+add(8,'routines','hi',IB,[('uLLpESPH-uA',93,'Getting Ready for School (Hindi)')])
+add(4,'stories','hi',IB,[('WE8j-x-MtPE',167,'Chitti wants to play (Hindi)')])
+add(7,'world','hi',IB,[('vOmQSiissWw',106,'Munna Jhoola Jhool Raha Hai: on the swing')])
+add(3,'letters','hi',IB,[('4QBiZHEh2CY',105,'A Se Anar: Hindi letters with Infobells')])
+
 ids=[r['id'] for r in rows]
 assert len(ids)==len(set(ids)),[i for i in ids if ids.count(i)>1]
 assert all(re.fullmatch(r'[A-Za-z0-9_-]{11}',i) for i in ids)

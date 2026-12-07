@@ -25,8 +25,8 @@ feed engine that balances what she loves against what she is missing.
 **Screens.** Home (shelf buttons on top, then cards: first 8 are the engine's "plate", the rest are every
 other allowed video, best first). Player (full-screen video; tap pauses; swipe up or the bottom handle opens
 a tray of 6 recommendations plus a Home button). Goodbye (when time is up). Parent gate (hold the lock
-3 seconds, type three numbers shown as words). Parent area (time rules, language mix, shelves, weekly
-report, per-video thumbs up and block, backup).
+3 seconds, type three numbers shown as words). Parent area (time rules, language mix, shelves, monthly and weekly
+reports, per-video thumbs up and block, backup).
 
 **Player.** YouTube's embedded player (IFrame Player API, controls off). A transparent "tap guard" sits over
 it so taps never reach YouTube's links; our own cover hides YouTube's paused and end screens. See section 7.
@@ -52,7 +52,7 @@ never touches this state; new catalog ids simply appear.
 ## 3. What the owner does
 
 Daily: nothing. Optional: thumbs up or block a video in the parent area.
-Monthly: opens the parent area, taps "Copy report", pastes it to Claude with the words
+Monthly: opens the parent area, selects the calendar month and uses "Save report (.txt)" for a file or "Copy report" for the clipboard, then pastes it to Claude with the words
 "Chhoti Duniya monthly refresh". Nothing else. He does not attach files; Claude works from this repo.
 
 ## 4. Monthly refresh procedure (for Claude)
@@ -96,7 +96,7 @@ from one channel.
 ## 7. Decisions and limits to respect
 
 - **Tap guard.** On the owner's phone any tap inside YouTube's player opened YouTube, which made the app unusable for a 2-year-old. The guard (and the tray and covers) sit over the player. This goes against YouTube's embed rules (nothing may cover the player). The owner was told; it can be switched off in the parent area.
-- **Ads.** He has no YouTube Premium, so ads play and cannot be removed. The guard blocks "Skip ad"; a parent can hold the small button in the top-right corner of the video for one second to lift the guard for 8 seconds.
+- **Ads.** Tap Ad controls at the top right to expose the player for 30 seconds. Tap the YouTube Skip button when it appears. Lock again restores the guard immediately.
 - **No Claude API, no server, no accounts.** Keep it that way unless he asks.
 - **Privacy.** The page is public but unlisted and not indexed. It must contain no name, photo or personal detail. Her greeting name is typed in the parent area and stays on the phone.
 - **Testing.** Claude has tested on desktop Chrome and with the two test suites, not on a real phone. Touch behaviour, full-screen landscape lock and ad behaviour are confirmed only by the owner's use.
@@ -116,6 +116,7 @@ The tests need Python with Playwright and a Chrome binary (`CHROME=/path/to/chro
 
 ## 9. Change log
 
+- 1.2.0 (7 Dec 2026): visible ad controls, calendar-month report downloads, and retention of older recorded days. Batch two adds 12 videos (6 Hindi and 6 English), bringing the catalog to 150.
 - 1.1.1 (16 Nov 2026): resuming after a pause now closes the tray (the real player resumes through a buffering state).
 - 1.1.0 (16 Nov 2026): full-screen player with swipe-up tray; Home lists every allowed video below the plate; calm closer guaranteed; treat never last; back gesture stays in the app; hide rule reachable after three abandons; playback errors expire after 7 days; tests and docs added.
 - 1.0.1 (16 Nov 2026): both languages kept on screen; install manifest and icons.

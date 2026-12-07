@@ -1,6 +1,7 @@
 """Local UI test. Run from the repo root:  python3 tools/ui_test.py
 Serves the folder, swaps YouTube's player for tools/fake_youtube.js, and walks the child and parent flows."""
-import http.server, os, socketserver, sys, threading
+import http.server, os, socketserver, sys, tempfile, threading
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 FAKE = open(os.path.join(ROOT, 'tools', 'fake_youtube.js'), encoding='utf-8').read()
@@ -25,6 +26,11 @@ with sync_playwright() as p:
     pg.route('**/i.ytimg.com/**', lambda r: r.abort())
     pg.goto('http://127.0.0.1:8741/index.html', wait_until='domcontentloaded')
     pg.evaluate("()=>{const S=__cd.state(); S.set.cut='23:59'; __cd.save();}")
+    # Simulate an older installation upgrading with 41 recorded days.
+    pg.evaluate("""()=>{const S=__cd.state(); const template=Object.values(S.days)[0];
+      for(let i=1;i<=41;i++){ const key=new Date(2020,0,i,12).toISOString().slice(0,10);
+        S.days[key]={...template,secs:60,cat:{1:60},lang:{hi:60,en:0},sess:[]}; }
+      delete S.days[Object.keys(S.days)[0]]; __cd.save();}""")
     pg.reload(wait_until='domcontentloaded'); pg.wait_for_timeout(500)
     vis = lambda sel: pg.evaluate("(s)=>{const e=document.querySelector(s); return !!e && !e.hidden && getComputedStyle(e).display!=='none'}", sel)
     tray = lambda: pg.evaluate("()=>document.getElementById('tray').classList.contains('open')")
@@ -34,7 +40,7 @@ with sync_playwright() as p:
     whys = pg.evaluate("()=>__cd.pick(__cd.cfg.homeSlots,{home:true,all:true}).map(x=>x.why)")
     check('first 8 home cards are the balanced plate', all(w in ('Favourite','Balance','New','Mix') for w in whys[:8]) and whys[8] == 'More', whys[:10])
     check('home shows 8 shelf buttons (treat hidden)', pg.locator('#cats .cat').count() == 8)
-    pg.screenshot(path='/tmp/cd_home_landscape.png')
+    pg.screenshot(path=Path(tempfile.gettempdir()) / 'cd_home_landscape.png')
     pg.locator('#row .card').first.click(); pg.wait_for_timeout(500)
     check('card tap opens the player', vis('#play'))
     print('INFO full screen engaged in this browser: %s' % pg.evaluate('()=>!!document.fullscreenElement'))
@@ -42,12 +48,20 @@ with sync_playwright() as p:
     check('loading cover is gone', not vis('#loading'))
     check('tray starts closed', not tray())
     check('tray holds 6 cards', pg.locator('#shelfCards .card').count() == 6, pg.locator('#shelfCards .card').count())
+    pg.evaluate('''()=>{const f=document.createElement("iframe"); f.id="mockAd";
+      f.srcdoc='<button onclick="this.textContent=123">Skip</button>'; document.querySelector("#slot").append(f);}''')
+    pg.locator('#peek').tap()
+    pg.frame_locator('#mockAd').get_by_text('Skip').tap(timeout=3000)
+    check('a touch reaches the player ad button', pg.frame_locator('#mockAd').get_by_text('123').is_visible())
+    pg.locator('#peek').tap()
+    check('tap guard locks again', vis('#shield'))
+    pg.evaluate("document.querySelector('#mockAd').remove()")
     box = pg.locator('#shield').bounding_box()
     cx, cy = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
     # swipe up opens the tray, video keeps playing
     pg.mouse.move(cx, cy + 60); pg.mouse.down(); pg.mouse.move(cx, cy - 60, steps=5); pg.mouse.up(); pg.wait_for_timeout(350)
     check('swipe up opens the tray', tray()); check('video still playing with tray open', st() == 1)
-    pg.screenshot(path='/tmp/cd_player_tray.png')
+    pg.screenshot(path=Path(tempfile.gettempdir()) / 'cd_player_tray.png')
     # tap outside closes the tray without pausing
     pg.mouse.click(cx, box['y'] + 30); pg.wait_for_timeout(300)
     check('tap on the video closes the tray', not tray()); check('that tap did not pause', st() == 1)
@@ -63,9 +77,8 @@ with sync_playwright() as p:
     # handle opens, a tray card switches video
     pg.locator('#handle').click(); pg.wait_for_timeout(300)
     check('handle opens the tray', tray())
-    first = pg.evaluate("()=>Object.keys(Object.values(__cd.state().days)[0].plays)")
     pg.locator('#shelfCards .card').first.click(); pg.wait_for_timeout(500)
-    plays = pg.evaluate("()=>Object.values(__cd.state().days)[0].plays")
+    plays = pg.evaluate("()=>Object.values(__cd.state().days).at(-1).plays")
     check('tray card starts another video', st() == 1 and len(plays) >= 1 and not tray(), plays)
     # let it end
     pg.evaluate("()=>__fake.seekTo(__fake.getDuration()-1)"); pg.wait_for_timeout(900)
@@ -73,7 +86,7 @@ with sync_playwright() as p:
     check('end opens the tray', tray())
     hist = pg.evaluate("()=>__cd.state().hist")
     check('finishing raised an interest score', any(h['I'] > 0 for h in hist.values()), hist)
-    pg.screenshot(path='/tmp/cd_player_ended.png')
+    pg.screenshot(path=Path(tempfile.gettempdir()) / 'cd_player_ended.png')
     # home button in the tray
     pg.locator('#homeBtn').click(); pg.wait_for_timeout(300)
     check('home button returns to Home', vis('#home') and not vis('#play'))
@@ -109,24 +122,32 @@ with sync_playwright() as p:
     blocked = pg.evaluate("()=>Object.keys(__cd.state().block)[0]")
     offered = pg.evaluate("()=>{const seen={}; for(let i=0;i<40;i++){ __cd.pick(__cd.cfg.homeSlots,{home:true}).forEach(x=>seen[x.v.id]=1);} return seen}")
     check('a blocked video is never offered', blocked not in offered)
+    check('monthly report opens by default', 'MONTHLY REPORT' in pg.inner_text('#report'))
+    pg.select_option('#reportMonth', '2020-01')
+    report = pg.inner_text('#report')
+    check('monthly report keeps older weeks and excludes the next month', '2020-01-01:' in report and '2020-01-31:' in report and '2020-02-01:' not in report)
+    with pg.expect_download() as saved:
+        pg.locator('#pDownload').click()
+    check('saved file contains the selected monthly report', saved.value.suggested_filename == 'chhoti-duniya-2020-01.txt' and saved.value.path().read_text(encoding='utf8') == report)
+    pg.select_option('#reportPeriod', 'week')
     check('report builds', 'WEEKLY REPORT' in pg.inner_text('#report'))
     pg.locator('#pClose').click(); pg.wait_for_timeout(300)
     check('parent area closes back to Home', vis('#home'))
     # time rules
-    r = pg.evaluate("""()=>{const S=__cd.state(); const d=Object.values(S.days)[0]; const s=d.sess[d.sess.length-1]; s.secs=S.set.len*60-20; d.secs=s.secs; __cd.save(); return __cd.remaining();}""")
+    r = pg.evaluate("""()=>{const S=__cd.state(); const d=Object.values(S.days).find(x=>x.sess.length); const s=d.sess[d.sess.length-1]; s.secs=S.set.len*60-20; d.secs=s.secs; __cd.save(); return __cd.remaining();}""")
     check('20 seconds left in the session', r == 20, r)
     pg.evaluate("()=>{__cd.endIfSpent(); __cd.home();}"); pg.wait_for_timeout(300)
     check('spent session shows the goodbye screen', vis('#bye'), pg.inner_text('#byeline'))
     check('app stays closed during the gap', pg.evaluate("()=>__cd.remaining()") == 0)
     pg.evaluate("()=>{const S=__cd.state(); S.set.cut='00:01'; __cd.save();}")
     check('evening cut-off closes the app', pg.evaluate("()=>__cd.remaining()") == 0)
-    pg.screenshot(path='/tmp/cd_bye.png')
+    pg.screenshot(path=Path(tempfile.gettempdir()) / 'cd_bye.png')
     # portrait layout
     pg.evaluate("()=>{const S=__cd.state(); S.days={}; S.set.cut='23:59'; __cd.save(); __cd.home();}")
     pg.set_viewport_size({'width': 390, 'height': 800}); pg.wait_for_timeout(300)
-    pg.screenshot(path='/tmp/cd_home_portrait.png')
+    pg.screenshot(path=Path(tempfile.gettempdir()) / 'cd_home_portrait.png')
     pg.locator('#row .card').first.click(); pg.wait_for_timeout(500); pg.locator('#handle').click(); pg.wait_for_timeout(350)
-    pg.screenshot(path='/tmp/cd_player_portrait.png')
+    pg.screenshot(path=Path(tempfile.gettempdir()) / 'cd_player_portrait.png')
     check('no script errors', not errs, errs)
     b.close()
 srv.shutdown()

@@ -112,10 +112,10 @@
   .big svg { width: 34px; height: 34px; fill: var(--ink); }
   .big.alt { background: var(--white); box-shadow: 0 4px 0 #D9CDB6; }
   .tiny {
-    position: absolute; right: 8px; top: 8px; z-index: 6; width: 36px; height: 36px; border-radius: 50%; border: 0;
-    background: transparent; color: #fff; font-size: 15px; opacity: 0.35; cursor: pointer; touch-action: none;
+    position: absolute; right: 8px; top: 8px; z-index: 6; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 0;
+    background: rgba(0,0,0,.75); color: #fff; font-size: 15px; cursor: pointer; touch-action: none;
   }
-  .tiny.holding { opacity: 1; background: rgba(255, 255, 255, 0.35); }
+  #play.ad-controls :is(#shield, #cover, #loading, #handle, #tray, #talk) { display: none; }
   #handle {
     position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 5;
     width: 88px; height: 36px; border-radius: 18px; border: 0; background: rgba(255, 255, 255, 0.6);
@@ -204,7 +204,7 @@
       <svg id="coverReplay" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>
     </div></div>
     <p id="talk" hidden></p>
-    <button class="tiny" id="peek" type="button" aria-label="Parents: hold to tap the video itself">&#9197;</button>
+    <button class="tiny" id="peek" type="button" aria-pressed="false">Ad controls</button>
     <button id="handle" type="button" aria-label="More videos">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7l8 8-1.9 1.9L12 10.8l-6.1 6.1L4 15z"/></svg>
     </button>
@@ -289,17 +289,19 @@
       <div class="field"><label for="sHi">Hindi share of the week (%)</label><input type="number" id="sHi" min="0" max="100" inputmode="numeric"></div>
       <div class="field"><label for="sName">Greeting name (stays on this phone)</label><input type="text" id="sName" maxlength="20" autocomplete="off"></div>
       <div class="field"><label for="sShield">Tap guard over the video</label><input type="checkbox" id="sShield"></div>
-      <p class="sub" style="margin-top:8px">The tap guard stops taps on the video from opening YouTube. It also blocks the "Skip ad" button. To skip an ad yourself, press and hold the small &#9197; button in the top-right corner of the video for one second; the guard lifts for 8 seconds.</p>
+      <p class="sub" style="margin-top:8px">The tap guard stops taps on the video from opening YouTube. It also blocks the "Skip ad" button. To skip an ad yourself, tap Ad controls at the top right, then tap Skip in the video when YouTube offers it. Tap Lock again to restore the guard immediately. It also locks automatically after 30 seconds.</p>
       <div class="field"><label for="sWhy">Show why each card was picked</label><input type="checkbox" id="sWhy"></div>
       <h3>Shelves</h3>
       <div id="catToggles"></div>
     </div>
 
     <div class="panel">
-      <h2>Weekly report</h2>
+      <h2>Viewing report</h2>
+      <div class="field"><label for="reportPeriod">Period</label><select id="reportPeriod"><option value="month">Calendar month</option><option value="week">Last 7 days</option></select></div>
+      <div class="field" id="monthField"><label for="reportMonth">Month</label><select id="reportMonth"></select></div>
       <pre class="report" id="report"></pre>
       <div class="field"><label for="sWords">New words you heard from her this week</label><input type="number" id="sWords" min="0" max="999" inputmode="numeric"></div>
-      <div class="btns"><button class="btn solid" id="pCopy" type="button">Copy report</button></div>
+      <div class="btns"><button class="btn solid" id="pCopy" type="button">Copy report</button><button class="btn" id="pDownload" type="button">Save report (.txt)</button></div>
       <p class="msg" id="copyMsg"></p>
       <textarea id="copyOut" hidden readonly></textarea>
     </div>
@@ -332,7 +334,7 @@
      SETTINGS BLOCK: every weight, share and limit the engine uses.
      ===================================================================== */
   var CFG = {
-    version: '1.1.1',
+    version: '1.2.0',
     weights: { quality: 0.30, subInterest: 0.30, videoInterest: 0.15, novelty: 0.15, balance: 0.10 },
     repeatPenalty: 0.5,
     ema: 0.2,                       // I_new = 0.8 * I_old + 0.2 * signal
@@ -529,7 +531,19 @@
     {"id":"nQA3YP1Qgjo","cat":9,"sub":"treat","lang":"hi","level":1,"secs":561,"energy":"lively","q":60,"ch":"Vlad and Niki Hindi","t":"Vlad and Niki: toy monster truck ride"},
     {"id":"cWBRtXrmJeE","cat":9,"sub":"treat","lang":"hi","level":1,"secs":485,"energy":"lively","q":60,"ch":"Vlad and Niki Hindi","t":"Vlad and Niki: four colours playhouse"},
     {"id":"PVbZJOeszhc","cat":9,"sub":"treat","lang":"hi","level":1,"secs":320,"energy":"lively","q":60,"ch":"Vlad and Niki Hindi","t":"Vlad and Niki: travel stories"},
-    {"id":"nqycusOAVMA","cat":9,"sub":"treat","lang":"hi","level":1,"secs":536,"energy":"lively","q":60,"ch":"Vlad and Niki Hindi","t":"Vlad and Niki: fun and useful stories"}]/*CATALOG_END*/;
+    {"id":"nqycusOAVMA","cat":9,"sub":"treat","lang":"hi","level":1,"secs":536,"energy":"lively","q":60,"ch":"Vlad and Niki Hindi","t":"Vlad and Niki: fun and useful stories"},
+    {"id":"P65yE_EXLd8","cat":6,"sub":"create","lang":"en","level":1,"secs":110,"energy":"medium","q":90,"ch":"Super Simple Songs","t":"Rock Scissors Paper 1: finger play"},
+    {"id":"RI6UT82cB_E","cat":7,"sub":"world","lang":"en","level":1,"secs":171,"energy":"medium","q":88,"ch":"Super Simple Songs","t":"Here Comes the Fire Truck"},
+    {"id":"mmjbF3A30eQ","cat":7,"sub":"world","lang":"en","level":1,"secs":134,"energy":"calm","q":88,"ch":"Super Simple Songs","t":"I Love the Mountains"},
+    {"id":"cAMbqRWqLXQ","cat":2,"sub":"rhymes","lang":"en","level":1,"secs":169,"energy":"medium","q":88,"ch":"Super Simple Songs","t":"Down by the Bay"},
+    {"id":"klDHM_sxYxs","cat":6,"sub":"create","lang":"en","level":1,"secs":119,"energy":"medium","q":90,"ch":"Super Simple Songs","t":"Peanut Butter and Jelly: sandwich actions"},
+    {"id":"KP69YPqHquY","cat":6,"sub":"create","lang":"en","level":1,"secs":132,"energy":"medium","q":90,"ch":"Super Simple Songs","t":"Pizza Party: make a pizza"},
+    {"id":"XEtow52kSmI","cat":8,"sub":"routines","lang":"hi","level":1,"secs":291,"energy":"medium","q":80,"ch":"ChuChu TV Hindi","t":"Haan Haan School Jao: going to school"},
+    {"id":"Fm9_M3e_bU8","cat":3,"sub":"counting","lang":"hi","level":1,"secs":175,"energy":"medium","q":80,"ch":"Infobells Hindi","t":"Ten colourful balls in the bed (Hindi)"},
+    {"id":"uLLpESPH-uA","cat":8,"sub":"routines","lang":"hi","level":1,"secs":93,"energy":"medium","q":78,"ch":"Infobells Hindi","t":"Getting Ready for School (Hindi)"},
+    {"id":"WE8j-x-MtPE","cat":4,"sub":"stories","lang":"hi","level":1,"secs":167,"energy":"medium","q":78,"ch":"Infobells Hindi","t":"Chitti wants to play (Hindi)"},
+    {"id":"vOmQSiissWw","cat":7,"sub":"world","lang":"hi","level":1,"secs":106,"energy":"medium","q":78,"ch":"Infobells Hindi","t":"Munna Jhoola Jhool Raha Hai: on the swing"},
+    {"id":"4QBiZHEh2CY","cat":3,"sub":"letters","lang":"hi","level":1,"secs":105,"energy":"medium","q":78,"ch":"Infobells Hindi","t":"A Se Anar: Hindi letters with Infobells"}]/*CATALOG_END*/;
   var BYID = {}; CATALOG.forEach(function (v) { BYID[v.id] = v; });
 
   /* ---------- State ---------- */
@@ -567,12 +581,8 @@
   }
   function day() {
     var k = dkey();
-    if (!S.days[k]) { S.days[k] = { secs: 0, sess: [], cat: {}, lang: { hi: 0, en: 0 }, treat: 0, core: 0, ext: 0, pass: 0, over: 0, plays: {} }; pruneDays(); }
+    if (!S.days[k]) { S.days[k] = { secs: 0, sess: [], cat: {}, lang: { hi: 0, en: 0 }, treat: 0, core: 0, ext: 0, pass: 0, over: 0, plays: {} }; }
     return S.days[k];
-  }
-  function pruneDays() {
-    var keys = Object.keys(S.days).sort();
-    while (keys.length > 40) { delete S.days[keys.shift()]; }
   }
   function curSession() {
     var d = day(), s = d.sess[d.sess.length - 1];
@@ -634,9 +644,10 @@
     }
     return out;
   }
-  function weekStats() {
+  function weekStats() { return periodStats(lastDays(7)); }
+  function periodStats(days) {
     var cat = {}, lang = { hi: 0, en: 0 }, total = 0;
-    lastDays(7).forEach(function (x) {
+    days.forEach(function (x) {
       for (var c in x.d.cat) { cat[c] = (cat[c] || 0) + x.d.cat[c]; total += x.d.cat[c]; }
       lang.hi += x.d.lang.hi || 0; lang.en += x.d.lang.en || 0;
     });
@@ -1031,7 +1042,12 @@
   function openTray() { $('tray').classList.add('open'); document.body.classList.add('tray-open'); }
   function closeTray() { $('tray').classList.remove('open'); document.body.classList.remove('tray-open'); }
   function shieldSync() {
-    var on = S.set.shield && Date.now() > shieldOffUntil;
+    var unlocked = Date.now() < shieldOffUntil;
+    $('play').classList.toggle('ad-controls', unlocked);
+    $('peek').hidden = !S.set.shield;
+    $('peek').textContent = unlocked ? 'Lock again' : 'Ad controls';
+    $('peek').setAttribute('aria-pressed', String(unlocked));
+    var on = S.set.shield && !unlocked;
     $('shield').hidden = !on;
     if (!on) { cover(''); }
   }
@@ -1200,13 +1216,19 @@
   /* ---------- Parent area ---------- */
   function mins(secs) { return Math.round(secs / 60); }
   function mmss(secs) { var m = Math.floor(secs / 60), s = Math.round(secs % 60); return m + ':' + (s < 10 ? '0' : '') + s; }
-  function weekKey() {
-    var n = new Date(), jan = new Date(n.getFullYear(), 0, 1);
+  function weekKey(n) {
+    n = n || new Date();
+    var jan = new Date(n.getFullYear(), 0, 1);
     return n.getFullYear() + '-w' + Math.ceil(((n - jan) / 86400000 + jan.getDay() + 1) / 7);
   }
   function buildReport() {
-    var w = weekStats(), shares = activeShares(), out = [], days = lastDays(7).reverse();
-    out.push('CHHOTI DUNIYA - WEEKLY REPORT (' + dkey() + ', app ' + CFG.version + ')');
+    var monthly = $('reportPeriod').value === 'month';
+    var month = $('reportMonth').value || dkey().slice(0, 7);
+    var days = monthly ? Object.keys(S.days).sort().filter(function (k) {
+      return k.slice(0, 7) === month;
+    }).map(function (key) { return { key: key, d: S.days[key] }; }) : lastDays(7).reverse();
+    var w = periodStats(days), shares = activeShares(), out = [];
+    out.push('CHHOTI DUNIYA - ' + (monthly ? 'MONTHLY REPORT (' + month : 'WEEKLY REPORT (' + dkey()) + ', app ' + CFG.version + ')');
     out.push('');
     out.push('TIME (cap ' + S.set.cap + ' min a day)');
     if (!days.length) { out.push('  No viewing recorded yet.'); }
@@ -1224,6 +1246,18 @@
     var lt = w.lang.hi + w.lang.en;
     out.push('LANGUAGE: Hindi ' + (lt ? Math.round(100 * w.lang.hi / lt) : 0) + '%, English ' + (lt ? Math.round(100 * w.lang.en / lt) : 0) + '% (target Hindi ' + S.set.hi + '%)');
     out.push('');
+    if (monthly) {
+      var weeks = new Set();
+      for (var i = 1; i <= 31; i++) {
+        var date = new Date(+month.slice(0, 4), +month.slice(5) - 1, i);
+        if (dkey(date).slice(0, 7) === month) { weeks.add(weekKey(date)); }
+      }
+      out.push('NEW WORDS (whole weeks overlapping this month)');
+      weeks.forEach(function (key) {
+        if (Object.prototype.hasOwnProperty.call(S.words, key)) { out.push('  ' + key + ': ' + S.words[key]); }
+      });
+    } else { out.push('NEW WORDS THIS WEEK: ' + (S.words[weekKey()] || 0)); }
+    out.push('', 'CURRENT PROFILE (as of ' + dkey() + ')');
     out.push('FAVOURITES (by interest)');
     var favs = Object.keys(S.hist).filter(function (id) { return BYID[id] && S.hist[id].n > 0; })
       .sort(function (a, b) { return S.hist[b].I - S.hist[a].I; }).slice(0, 5);
@@ -1245,7 +1279,6 @@
     out.push('BLOCKED CHANNELS: ' + (bc.length ? bc.join(', ') : 'none'));
     out.push('THUMBS UP: ' + (lk.length ? lk.join(', ') : 'none'));
     out.push('WOULD NOT PLAY: ' + (er.length ? er.map(function (id) { return id + ' (error ' + S.errs[id].c + ')'; }).join(', ') : 'none'));
-    out.push('NEW WORDS THIS WEEK: ' + (S.words[weekKey()] || 0));
     return out.join('\n');
   }
   function copyText(text, msgEl, boxEl) {
@@ -1270,6 +1303,11 @@
     $('sCap').value = S.set.cap; $('sLen').value = S.set.len; $('sNum').value = S.set.num; $('sGap').value = S.set.gap;
     $('sCut').value = S.set.cut; $('sHi').value = S.set.hi; $('sName').value = S.set.name;
     $('sShield').checked = !!S.set.shield; $('sWhy').checked = !!S.set.why;
+    var months = Array.from(new Set([dkey()].concat(Object.keys(S.days)).map(function (key) { return key.slice(0, 7); }))).sort().reverse();
+    var selected = $('reportMonth').value;
+    $('reportMonth').replaceChildren();
+    months.forEach(function (month) { $('reportMonth').add(new Option(month, month)); });
+    if (months.indexOf(selected) >= 0) { $('reportMonth').value = selected; }
     $('sWords').value = S.words[weekKey()] || 0;
     $('report').textContent = buildReport();
     var ct = $('catToggles'); ct.innerHTML = '';
@@ -1326,7 +1364,12 @@
   /* ---------- Wire up ---------- */
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-lock]'), function (el) { hold(el, 3000, openGate); });
-    hold($('peek'), 1000, function () { shieldOffUntil = Date.now() + 8000; shieldSync(); setTimeout(shieldSync, 8100); });
+    $('peek').addEventListener('click', function () {
+      clearTimeout(watchdog);
+      shieldOffUntil = Date.now() < shieldOffUntil ? 0 : Date.now() + 30000;
+      closeTray(); shieldSync();
+      if (shieldOffUntil) { setTimeout(shieldSync, 30050); }
+    });
 
     gestures($('shield'), function () { if ($('tray').classList.contains('open')) { closeTray(); } else { togglePlay(); } }, true);
     gestures($('cover'), togglePlay, true);
@@ -1377,6 +1420,21 @@
     $('sShield').addEventListener('change', function () { S.set.shield = this.checked; save(); shieldSync(); });
     $('sWhy').addEventListener('change', function () { S.set.why = this.checked; save(); document.body.classList.toggle('showwhy', !!S.set.why); });
     $('sWords').addEventListener('change', function () { S.words[weekKey()] = clamp(parseInt(this.value, 10) || 0, 0, 999); save(); $('report').textContent = buildReport(); });
+    function refreshReport() {
+      $('monthField').hidden = $('reportPeriod').value === 'week';
+      $('report').textContent = buildReport();
+      $('copyMsg').textContent = ''; $('copyOut').hidden = true;
+    }
+    $('reportPeriod').addEventListener('change', refreshReport);
+    $('reportMonth').addEventListener('change', refreshReport);
+    $('pDownload').addEventListener('click', function () {
+      var url = URL.createObjectURL(new Blob([buildReport()], { type: 'text/plain;charset=utf-8' }));
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = 'chhoti-duniya-' + ($('reportPeriod').value === 'month' ? $('reportMonth').value : 'week-ending-' + dkey()) + '.txt';
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+    });
     $('pCopy').addEventListener('click', function () { copyText(buildReport(), $('copyMsg'), $('copyOut')); });
     $('bCopy').addEventListener('click', function () { copyText(JSON.stringify(S), $('bMsg'), $('bBox')); });
     $('bRestore').addEventListener('click', function () {
