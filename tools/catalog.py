@@ -11,80 +11,309 @@ def add(cat,sub,lang,ch,items,energy='medium',level=1,bonus=0):
         lv=it[4] if len(it)>4 else level
         rows.append(dict(id=vid,cat=cat,sub=sub,lang=lang,level=lv,secs=secs,energy=e,q=Q[ch]+bonus,ch=ch,t=title))
 
-# 1 Words and naming
-add(1,'colours','hi',CC,[('Z_qvUJo3DiM',188,'Laal Hara Peela colours song'),('X0M_e9Zblk8',291,'I See Colours (Hindi)'),('CxNSqSKwK_o',243,'Rainbow party colours song (Hindi)')])
-add(1,'colours','hi',IB,[('Ndk11X336z8',176,'Laal Laal Laal rang geet'),('53Wj3VfkpxA',97,'Meri Topi Ka Rang Hai Peela')])
-add(1,'colours','en',SSS,[('wceMsYSyNUQ',160,'The Rainbow Song'),('aMTIm-D1l54',120,'Red Yellow Green Blue'),('jYAWf8Y91hA',183,'I See Something Blue'),('Asb8N0nz9OI',184,'I See Something Pink'),('zxIpA5nF_LY',122,'What Is Your Favorite Color?')],bonus=2)
-add(1,'animals','hi',IB,[('0qO7uFmrz5Y',175,'Gaiya Meri: farm animal sounds'),('S_fU1ys2iBg',112,'Jungle Jungle animal song')])
-add(1,'animals','hi',CC,[('FG9G0tw9peM',519,'Jungle song with wild animal names'),('g9uHieWeWQE',230,'Zoo Friends song (Hindi)'),('ysF3xbRknaQ',217,'Wheels on the Bus: farm animals (Hindi)')])
-add(1,'animals','en',SSS,[('zXEq-QO3xTg',204,'The Animals On The Farm'),('OwRmivbNgQk',240,'Let Us Go To The Zoo','lively'),('5oYKonYBujg',210,'Old MacDonald Had A Farm'),('uZrFDgO0sMQ',151,'If I Were a Duck: animal sounds'),('pWepfJ-8XU0',145,'I Have A Pet'),('GoSq-yZcJ-4',205,'Walking In The Jungle','lively')],bonus=2)
-add(1,'food','hi',CC,[('p8omFrIPdVQ',402,'Yes Yes Fruits song (Hindi)'),('cmcUUwfTSx0',302,'Fruit Friends song (Hindi)')])
-add(1,'food','en',SSS,[('frN3nvhIHUk',163,'Do You Like Broccoli Ice Cream?')],bonus=3)
-add(1,'body','hi',CC,[('9MZM5F-uFwg',186,'Five Senses song (Hindi)')])
-add(1,'body','en',SSS,[('eBVqcTEC3zQ',145,'One Little Finger'),('WX8HmogNyCY',114,'Head Shoulders Knees and Toes','lively')],bonus=2)
-add(1,'vehicles','hi',IB,[('kzQSmh-QUhg',148,'School Bus Aayi Pom Pom Pom')])
-add(1,'vehicles','hi',CC,[('jIc0tDqZpX4',142,'Wheels on the Bus (Hindi)')])
-add(1,'vehicles','hi',SE,[('XYtL9kRr7Lg',136,'The Wheels on the Fire Truck (Hindi)')])
-add(1,'family','hi',IB,[('_HC3v4dMafU',98,'Mere Ghar Me Milta Hai Pyaar'),('oXsmQy3hMXs',164,'Mummy Mummy Mere Paas Aao'),('xn09YpHzhQM',187,'Papa Papa father song')])
-add(1,'family','hi',CC,[('61bG1hs6Duc',358,'Finger Family song (Hindi)')])
+# Version 2 catalog
+add(1, 'animals', 'en', SSS, [
+    ('l7QHIxqi6kM', 138, 'I Love My Pet'),
+    ('LormeVxHyQ4', 139, 'Little Robin Redbreast', 'calm'),
+    ('j9PpVDuoVAo', 217, 'I’m a Baby Fish'),
+    ('_Ir0Mc6Qilo', 217, 'Yes, I Can!'),
+    ('lryk31wxqlQ', 162, 'Hello Little Baby Sparrows', 'calm'),
+])
 
-# 2 Rhymes and songs
-add(2,'rhymes','hi',CC,[('_BltB-q3zNA',161,'Machli Jal Ki Rani Hai'),('CxNQ8w_5Vg8',167,'Baa Baa Black Sheep (Hindi)'),('yJkIJ5OcAdA',151,'Incy Wincy Spider (Hindi)'),('bRX_k2uElZI',152,'Humpty Dumpty (Hindi)'),('hOfUswapTJ8',170,'Hickory Dickory Dock (Hindi)'),('E53vZJQhJjI',181,'Rain Rain Go Away (Hindi)')])
-add(2,'rhymes','hi',IB,[('GsIyqH8oDao',179,'Bandar Mama Pahan Pajama'),('71Xe1JqnGAE',182,'Aloo Kachaloo Beta Kahan Gaye The'),('MHjaCfDh_Mk',153,'Kalu Madari Aaya')])
-add(2,'rhymes','en',SSS,[('9mmF8zOlh_g',166,'BINGO'),('bne3Ix_tJL8',144,'The Eensy Weensy Spider'),('YE7PiTwhTQk',177,'Mary Had A Little Lamb'),('HGgsklW-mtg',182,'Hickory Dickory Dock'),('hlzvrEfyL2Y',151,'Mr. Golden Sun'),('GR2o6k8aPlI',190,'Baby Shark'),('LFrKYjrIDs8',156,'Rain Rain Go Away')])
-add(2,'action','en',SSS,[('VsgpUHUYuJI',203,'Move! dance song'),('hW2DDGX7Tcc',107,'Follow Me'),('fN1Cyr0ZK9M',92,'Hello Hello! Can You Clap Your Hands?'),('fPMjnlTEZwU',112,'Walking Walking'),('l4WNrvVjiTw',124,'If You Are Happy'),('3zm5JMGIsRU',179,'Baby Elephant: get up and move'),('GukdT4gUlZs',180,'Wag Your Tail')],energy='lively',bonus=3)
-add(2,'action','hi',SE,[('h7nxDVK8nhk',187,'If You Are Happy and You Know It (Hindi)'),('ivZ2MOT0Z5o',126,'Cookie Shark (Hindi)')],energy='lively')
-add(2,'action','hi',CC,[('hWp-CruPRUw',192,'Baby Shark (Hindi)')],energy='lively')
-add(2,'calm','en',SSS,[('yCjJyiqpAuU',154,'Twinkle Twinkle Little Star'),('OKbpLQp509Y',188,'Sweet Dreams goodnight song'),('7otAJa3jui8',122,'Row Row Row Your Boat'),('tbbKjDjMDok',169,'Little Snowflake'),('ug1pI-Ephns',148,'Skidamarink')],energy='calm')
-add(2,'calm','hi',CC,[('6NSE_7rP2Wg',224,'Jagmag Jagmag Chhote Taare (stargazing)'),('xlxIgkeUzfg',309,'Twinkle Twinkle Little Star (Hindi)'),('Km3tqza7C8E',404,'Lori geet: bedtime song (Hindi)')],energy='calm')
+add(1, 'animals', 'hi', IB, [
+    ('-ghQ7K-FpOE', 138, 'Titli Rani: the butterfly', 'calm'),
+    ('gAM6v3BkjYE', 108, 'Hathi Raja, where are you going?'),
+    ('w0UybRw5ojk', 151, 'Meri Gaiya: the cow comes home'),
+])
 
-# 3 Early concepts
-add(3,'counting','hi',CC,[('GwYXMliCKvY',245,'Ten in the Bed (Hindi number rhyme)'),('V7McjY3FOLI',234,'Five Little Monkeys (Hindi)')])
-add(3,'counting','hi',SE,[('q8EmMmetonQ',155,'Five Little Ducks (Hindi)')])
-add(3,'counting','en',SSS,[('pTLtcno5_cY',119,'Seven Steps'),('xNw1SSz18Gg',182,'How Many Fingers?'),('pZw9veQ76fo',174,'Five Little Ducks'),('VNRNAloCb5Y',127,'10 Little Airplanes'),('Aq4UAss33qA',92,'Count And Move','lively'),('zQ5bQ6tjl_M',217,'Stomp! Count to five','lively'),('Vr-L6q4vbWU',96,'The Bananas Song'),('ZhODBFQ2-bQ',130,'Five Little Monkeys')],bonus=2)
-add(3,'shapes','en',SSS,[('TJhfl5vdxp4',251,'The Shape Song 1'),('03pyY9C2Pm8',251,'The Shape Song 2','medium',2),('hDqWTltrGJ8',175,'Shapes I See At The Beach')],bonus=2)
-add(3,'letters','hi',CC,[('TM83zp1AkUM',190,'A Se Anar: Hindi varnamala geet'),('Jp5QHUOl13g',242,'A Se Amrud: Hindi varnamala geet'),('h4hJyaMhjdg',251,'Ka Se Kamal: Hindi varnamala geet 2','medium',2)])
-add(3,'letters','en',SSS,[('vD98OvvDNEs',185,'The Alphabet Song'),('kDdg2M1_EuE',125,'The Alphabet Is So Much Fun')])
-add(3,'opposites','en',SSS,[('RNUZBHlRH4Y',148,'Open Shut Them: opposites')],bonus=3)
+add(1, 'animals', 'hi', SE, [
+    ('Oa2KSolVvZA', 129, 'Animals on the farm: sing along'),
+])
 
-# 4 Stories (story-songs for now)
-add(4,'stories','hi',CC,[('3DbOz9XF6nc',381,'First Day of School (Hindi)'),('J8C_5MneGwg',267,'Picnic at Home (Hindi)'),('DBk7s6tz3Zg',395,'Yatra Ka Gaana: travelling song'),('9CtuEOPE-aE',280,'Baby Goes Fishing (Hindi)'),('P3LpU0Meb9k',270,'Baby goes to Old MacDonald farm (Hindi)'),('eE_kuS294HU',348,'Circus song (Hindi)')],level=2)
+add(1, 'body', 'en', SSS, [
+    ('666UZRBO5q8', 139, 'My Teddy Bear'),
+    ('3ahpruY9eYM', 117, 'With My Heart', 'calm'),
+])
 
-# 5 Thinking and problem solving
-add(5,'thinking','en',SSS,[('EULQrI3aVik',94,'Mystery Box 1: what is inside?'),('4pfuapihZhI',94,'Mystery Box 2: what is inside?'),('Bd1yjm_zopI',94,'Mystery Box 3: what is inside?'),('Tt_S9qoupAk',194,'Hide And Seek'),('OzKY5YHnOTg',123,'Who Took The Cookie?'),('YVgv1EFJZHc',193,'What Do You Hear? guess the animal'),('PmpJzVCIisc',181,'There Is An Animal That I See'),('ddDN30evKPc',152,'Do You Like Spaghetti Yogurt?')],bonus=4)
-add(5,'thinking','hi',SE,[('gCaiWovBbQs',110,'Peek-A-Boo with Elmo (Hindi)')],bonus=3)
-add(5,'thinking','hi',IB,[('i3WrZ2GdLxc',159,'Dada-Dadi Ka Ghar: hide and seek')],bonus=3)
+add(1, 'colours', 'en', SSS, [
+    ('ZZiTNJ6QleA', 179, 'My Yellow Car'),
+    ('bqhInQRrc08', 129, 'Rainbow Song'),
+])
 
-# 6 Create and do
-add(6,'create','en',SSS,[('AlB6ZNqykXU',151,'I Like To Draw: colours and shapes'),('3noL0nBOD4M',110,'Rock Scissors Paper 2: finger play'),('lvI12tC7zro',114,'Rock Scissors Paper 3: finger play'),('JRMAptlBgTk',130,'We All Fall Down: walk around the circle','lively'),('JV-D_K4drsA',205,'The Pinocchio dance','lively')],bonus=2)
-add(6,'create','hi',CC,[('CahSfDVu5zs',219,'Cake Banao: pat a cake (Hindi)')])
+add(1, 'colours', 'hi', SE, [
+    ('fKyUCMCJfhs', 306, 'Elmo explores colours'),
+])
 
-# 7 Real world
-add(7,'world','en',SSS,[('rD6FRDd9Hew',127,'How Is The Weather?'),('7SxqpsDI2ho',171,'Little Birdie','calm'),('EO1GV4qUxgE',153,'8 Little Planets','medium',2)])
-add(7,'world','hi',CC,[('prZkKDj_qj4',163,'Bahar Khelo: play outside (Hindi)'),('5MjPmBtenvY',146,'The Beach song (Hindi)'),('DDszwyYq7tQ',274,'Baby Goes Swimming (Hindi)')])
-add(7,'world','hi',IB,[('GjUxiTEcWTw',87,'I Love India')])
+add(1, 'family', 'en', SSS, [
+    ('yDua9ms9_eg', 147, 'The People In My Family'),
+    ('ecm9HEFcfdQ', 128, 'The Family Tree'),
+])
 
-# 8 Daily life and feelings
-add(8,'routines','hi',IB,[('fQENf-0K60I',80,'Brush Karo Brush Karo'),('0zLWoXoMD20',182,'Time to bath: clean up song (Hindi)'),('D8Wmi1EA7vg',119,'Lalaji bathtime: save water')])
-add(8,'routines','hi',CC,[('jLvxa0k-n7g',181,'Bath song: Chalo Nahayein'),('HIPMdP1g0BY',234,'Brush my teeth song (Hindi)')])
-add(8,'routines','en',SSS,[('wCio_xVlgQ0',135,'Brush Your Teeth'),('4XLQpRI_wOQ',139,'This Is The Way'),('HVYXHMY7wvo',137,'The Bath Song'),('SFE0mMWbA-Y',110,'Clean Up Song'),('-jBfb33_KHU',182,'Put On Your Shoes'),('PraN5ZoSjiY',121,'Bye Bye Goodbye','calm')],bonus=2)
-add(8,'feelings','hi',CC,[('f-8CiTDW6lM',226,'Care and Share song (Hindi)'),('4-2Yi5QHK9E',227,'Helping Mommy song (Hindi)'),('OIlgG6wKHGg',245,'Hello song (Hindi)'),('4dCIPVXSKtw',306,'Stay Safe song (Hindi)')])
-add(8,'feelings','en',SSS,[('VvJJeqVo3vk',103,'I Like You','calm')],bonus=2)
+add(1, 'family', 'hi', IB, [
+    ('8uGPFTzXNKY', 115, 'Naani Naani', 'calm'),
+    ('IWwkmqV5XZU', 101, 'Visiting Dada and Dadi'),
+    ('-wfXDXi5Js8', 93, 'Chitti and Chinnu: my family'),
+])
 
-# 9 Treat shelf
-add(9,'treat','hi',VN,[('nLOZFYTAMuM',481,'Vlad and Niki: shapes at the giant house'),('nQA3YP1Qgjo',561,'Vlad and Niki: toy monster truck ride'),('cWBRtXrmJeE',485,'Vlad and Niki: four colours playhouse'),('PVbZJOeszhc',320,'Vlad and Niki: travel stories'),('nqycusOAVMA',536,'Vlad and Niki: fun and useful stories')],energy='lively')
+add(1, 'food', 'en', SSS, [
+    ('UXt2bNp77u0', 138, 'If You Like Pasta'),
+    ('r5WLXZspD1M', 196, 'Apples & Bananas'),
+])
 
-# Batch two: six Hindi and six English videos checked with the live embedded player.
-add(6,'create','en',SSS,[('P65yE_EXLd8',110,'Rock Scissors Paper 1: finger play')],bonus=2)
-add(7,'world','en',SSS,[('RI6UT82cB_E',171,'Here Comes the Fire Truck'),('mmjbF3A30eQ',134,'I Love the Mountains','calm')])
-add(2,'rhymes','en',SSS,[('cAMbqRWqLXQ',169,'Down by the Bay')])
-add(6,'create','en',SSS,[('klDHM_sxYxs',119,'Peanut Butter and Jelly: sandwich actions'),('KP69YPqHquY',132,'Pizza Party: make a pizza')],bonus=2)
-add(8,'routines','hi',CC,[('XEtow52kSmI',291,'Haan Haan School Jao: going to school')])
-add(3,'counting','hi',IB,[('Fm9_M3e_bU8',175,'Ten colourful balls in the bed (Hindi)')],bonus=2)
-add(8,'routines','hi',IB,[('uLLpESPH-uA',93,'Getting Ready for School (Hindi)')])
-add(4,'stories','hi',IB,[('WE8j-x-MtPE',167,'Chitti wants to play (Hindi)')])
-add(7,'world','hi',IB,[('vOmQSiissWw',106,'Munna Jhoola Jhool Raha Hai: on the swing')])
-add(3,'letters','hi',IB,[('4QBiZHEh2CY',105,'A Se Anar: Hindi letters with Infobells')])
+add(1, 'food', 'hi', IB, [
+    ('bixfbRRPAXM', 97, 'Sweet delicious fruits'),
+    ('on66nU53Edo', 90, "Jalebis in Grandma's kitchen"),
+    ('ZldA74hDiu4', 186, "Samosas in Nani's kitchen"),
+])
+
+add(1, 'vehicles', 'en', SSS, [
+    ('DO41xyuo1MM', 175, 'The Train Song'),
+    ('BdrZWu2dZ4c', 145, 'Driving In My Car'),
+])
+
+add(1, 'vehicles', 'hi', IB, [
+    ('jEULc_mVebQ', 164, 'Chuk Chuk: the train driver'),
+])
+
+add(1, 'vehicles', 'hi', SE, [
+    ('CSTMR1GGvrw', 307, 'Elmo finds things with wheels'),
+])
+
+add(2, 'action', 'en', SSS, [
+    ('494e4txpwSg', 111, 'The Jellyfish', 'lively'),
+    ('iDVJZlr3LM0', 177, 'Teddy Bear, Teddy Bear', 'lively'),
+    ('5CI29h-AXDM', 170, 'Pop The Bubbles', 'lively'),
+    ('EHaoEKcuX0g', 117, 'Here We Go Looby Loo', 'lively'),
+], bonus=2)
+
+add(2, 'action', 'hi', CC, [
+    ('Ym_BrueuZYA', 170, 'Yoga time with Baby Taku', 'calm'),
+    ('XbqRo2wxZsY', 292, 'Vegetable dance party'),
+])
+
+add(2, 'calm', 'en', SSS, [
+    ('ij_eHTvhIlE', 206, 'Beddy-Bye Butterfly', 'calm'),
+    ('GbdEhhxyBo4', 132, 'Good Night Sleep Tight', 'calm'),
+    ('FSZ9Wy0o4ww', 216, 'Five Little Chicks', 'calm'),
+    ('Yq6qYbwqAk8', 165, 'Nap Time', 'calm'),
+    ('chxQb4YRC2U', 124, 'Are You Sleeping, Baby Bear?', 'calm'),
+    ('f_raDpgx_3M', 144, 'Hush Little Baby', 'calm'),
+    ('1jX8XyYvtWs', 159, 'Rock-A-Bye Little One', 'calm'),
+])
+
+add(2, 'calm', 'hi', CC, [
+    ('_uX0yJjtJ_s', 119, 'Are you sleeping, baby?', 'calm'),
+])
+
+add(2, 'calm', 'hi', IB, [
+    ('Qp1nAiHxiIE', 238, 'So Ja Mere Lal', 'calm'),
+    ('BUhZkDy5O6A', 177, 'Aa Re Mere Munne', 'calm'),
+    ('Eva_rCjZKb8', 132, 'Nindiya Rani', 'calm'),
+    ('WtP6y7pcS3Y', 110, 'Chanda Mama Dur Ke', 'calm'),
+])
+
+add(2, 'calm', 'hi', SE, [
+    ('XbskuSZE9JU', 144, 'Count, breathe and relax', 'calm'),
+])
+
+add(2, 'rhymes', 'en', SSS, [
+    ('BcxMAA32nbM', 217, 'Toodly Doodly Doo'),
+    ('fXFg5QsTcLQ', 127, 'The Muffin Man'),
+    ('E-krsNziXEw', 109, 'The Farmer In The Dell'),
+])
+
+add(2, 'rhymes', 'hi', IB, [
+    ('Z2qIHCXsrF0', 132, 'Chal Mere Ghode Tik Tik'),
+    ('Zynm47E--Zw', 95, 'Chalo Chalein Naani Ke Ghar', 'calm'),
+])
+
+add(3, 'counting', 'en', SSS, [
+    ('TdDypyS_5zE', 172, 'Ten In The Bed'),
+    ('0lS9btv3GVk', 327, '10 Apples On My Head', 'medium', 2),
+    ('TtX8yVEF0-w', 183, 'Five Little Speckled Frogs'),
+    ('_djvsC6ekTY', 142, 'Five Spotted Dogs'),
+    ('efMHLkyb7ho', 98, 'One Potato, Two Potatoes'),
+    ('V5Bs9xydba0', 126, 'Here Is The Beehive'),
+], bonus=2)
+
+add(3, 'counting', 'hi', IB, [
+    ('BfFEd8IvKXE', 179, 'Count ten vegetables on the bus'),
+    ('39vJJf-oNyY', 168, 'Ek do teen chaar'),
+    ('5QUH_9ZYjXw', 102, 'Ek do, ek do: count along'),
+    ('QQU59n5EqCU', 291, 'Five little toys at play'),
+], bonus=2)
+
+add(3, 'counting', 'hi', SE, [
+    ('AbAszBHdwiY', 307, 'Count with Elmo'),
+    ('hi9XtpFwffA', 131, 'Tap the numbers five and six'),
+    ('rFISY3pRuBk', 131, 'Tap the numbers seven and eight', 'medium', 2),
+], bonus=2)
+
+add(3, 'letters', 'hi', SE, [
+    ('m_AS9C6JIhM', 306, 'Elmo explores letters'),
+], bonus=2)
+
+add(3, 'opposites', 'en', SSS, [
+    ('lsuqa9U3wik', 136, 'Open Shut Them 4', 'medium', 2),
+    ('DzA1VQL1oME', 149, 'Open Shut Them #2'),
+], bonus=2)
+
+add(3, 'opposites', 'hi', IB, [
+    ('YvNptuEOlpo', 139, 'Walk quickly, walk slowly'),
+], bonus=2)
+
+add(3, 'shapes', 'en', SSS, [
+    ('ZMbtivZAbwI', 169, 'Star Light, Star Bright'),
+], bonus=2)
+
+add(3, 'shapes', 'hi', IB, [
+    ('vJ7_OGxfcdE', 103, 'Mummy ki roti gol gol: finding circles'),
+], bonus=2)
+
+add(3, 'shapes', 'hi', SE, [
+    ('HcNYcjqCKg8', 307, 'Elmo explores shapes'),
+], bonus=2)
+
+add(4, 'stories', 'en', SSS, [
+    ('KCLjdL8g-8s', 143, 'The Bear Went Over The Mountain'),
+    ('EFj0K38sPmA', 107, 'Jack & Jill'),
+    ('UK6UNRnbfnw', 165, "There's A Hole In The Bottom Of The Sea", 'medium', 2),
+    ('nFxAiWkSePk', 201, 'A Sailor Went To Sea', 'medium', 2),
+    ('bebLde5kcqo', 182, 'Three Little Kittens'),
+])
+
+add(4, 'stories', 'hi', IB, [
+    ('mAsugUMgdag', 112, "A mouse in Chitti's house", 'medium', 2),
+    ('HnWsV6eVd4U', 362, 'A picnic with fruit', 'medium', 2),
+    ('NosXgUVcWiU', 416, 'The helping engine', 'medium', 2),
+    ('eTNuKyxcLrE', 151, 'Grandma, tell me a story', 'calm', 2),
+    ('3JFRZgal_r4', 131, 'Chitti and Pappu visit the fair', 'medium', 2),
+    ('cp6N34hpET4', 118, 'Lalaji makes rotis', 'medium', 2),
+    ('oLktPVH2Gas', 285, 'School holidays with grandparents', 'medium', 2),
+])
+
+add(4, 'stories', 'hi', SE, [
+    ('jwz1jPsdObs', 333, 'Elmo learns to wait for his gift'),
+    ('_HCj2m4QPgg', 379, 'Chamki and her friends share'),
+])
+
+add(5, 'thinking', 'en', SSS, [
+    ('uBweptmCYZg', 139, 'Our Listening Ears'),
+    ('UKNiCMrd3nU', 106, 'What’s This? What’s That?'),
+    ('UxyN-HgosQ8', 193, 'Where Is Baby?'),
+    ('Vu0-98fgnRo', 136, 'Who Took The Cookie? (Farm Animals Version)'),
+    ('Tm__D2tDJLk', 152, 'Down By The Bay #3', 'medium', 2),
+    ('13mftBvRmvM', 162, 'Do You Like Lasagna Milkshakes?'),
+    ('EifnWKPSwBE', 128, 'Peekaboo Achoo!'),
+    ('BIgQ0UQIkqo', 92, 'Peekaboo Playground'),
+], bonus=4)
+
+add(5, 'thinking', 'hi', IB, [
+    ('dvcekj8eiLE', 294, 'Guess the farm animal sounds'),
+], bonus=2)
+
+add(5, 'thinking', 'hi', SE, [
+    ('RVbb6wKcBPc', 463, 'Rectangle hide-and-seek', 'medium', 2),
+    ('uF9QHok0DyY', 187, 'I spy yellow with Elmo and Abby'),
+    ('oxcxKeg-TUg', 215, 'I spy a rainbow'),
+    ('GSfoGuAgZzA', 243, 'Who is the doctor?'),
+], bonus=3)
+
+add(6, 'create', 'en', SSS, [
+    ('jdg50KzCR9w', 114, 'Pat-A-Cake'),
+    ('eREwH764WGM', 141, 'Mixing Colors'),
+    ('VaARSaHa5GA', 146, 'Flap Your Wings Together'),
+    ('QSzrgQ-pMZM', 181, 'Pass The Beanbag'),
+    ('1h6F-YngTi0', 204, 'When The Band Comes Marching In'),
+    ('pDuaaEq7rk4', 137, 'Wind The Bobbin Up'),
+], bonus=2)
+
+add(6, 'create', 'hi', CC, [
+    ('o5IdqI2otT4', 283, 'Play restaurant at home'),
+], bonus=2)
+
+add(6, 'create', 'hi', IB, [
+    ('oCUAYaEbmek', 96, 'Pretend train play'),
+    ('gvvZAHgkPpE', 121, 'Clap your hands along'),
+    ('Nru-1L6iCtM', 118, 'The house that Chitti built'),
+    ('9dzdkvplgJ4', 219, 'Chef Chitti: pretend to cook'),
+    ('Jz_J9Nw7knU', 308, 'Chitti runs a pretend fruit stall'),
+    ('MzcR20Ya0jk', 327, 'Chitti plays doctor'),
+], bonus=2)
+
+add(6, 'create', 'hi', SE, [
+    ('5cIU7vv9tyk', 307, 'Paint with Elmo'),
+    ('k9ZfI49qiOY', 307, 'Elmo explores crafts'),
+], bonus=2)
+
+add(7, 'world', 'en', SSS, [
+    ('xbSSm_p782c', 252, 'Walking In The Forest'),
+    ('CEFL-4weVsI', 151, 'Sunny Day (Come And Play With Me)'),
+    ('Nktg1Wjs4l4', 156, 'And The Green Grass Grew'),
+    ('7pMEQsk3c5Y', 123, 'Down In The Deep Blue Sea'),
+    ('C_Sc5ZjdfFI', 179, 'The Seasons Song', 'medium', 2),
+    ('9PAQzsYmCKU', 142, 'When We Go Camping'),
+    ('EgiQ6GliTrI', 190, 'Butterfly Ladybug Bumblebee'),
+    ('5rdlXji2jR0', 192, 'When I Grow Up'),
+])
+
+add(7, 'world', 'hi', CC, [
+    ('vOeDezhxb4o', 173, "The builders' bus"),
+])
+
+add(7, 'world', 'hi', IB, [
+    ('-fjEsxZIVbk', 300, 'Picnic and camping'),
+    ('i0zGSs8HMUE', 92, 'Pani Barsa: listen to the rain', 'calm'),
+    ('N-V_omSSi4M', 127, 'Mausam Hua Garam: a hot day'),
+])
+
+add(7, 'world', 'hi', SE, [
+    ('dGarU0_ErvQ', 307, 'Elmo explores books', 'calm'),
+])
+
+add(8, 'feelings', 'en', SSS, [
+    ('qQJroIl5jWU', 194, 'Everything Is Going To Be Alright', 'calm'),
+    ('AT8qLCmseuE', 122, 'This Is The Way We Make Friends'),
+    ('SpzLA-w1I8s', 110, 'The More We Get Together', 'calm'),
+    ('AIgJJV6-stM', 194, 'I Love My Family', 'calm'),
+    ('h3C47MHwZXI', 168, 'Here You Are, Thank You'),
+])
+
+add(8, 'feelings', 'hi', IB, [
+    ('TjXIfeBkv8Q', 97, 'Mera Sabse Achha Dost: my best friend', 'calm'),
+])
+
+add(8, 'feelings', 'hi', SE, [
+    ('kXbtBGeS3Jo', 119, 'Small acts of kindness', 'calm'),
+])
+
+add(8, 'routines', 'en', SSS, [
+    ('v1YjJmMvnOw', 119, 'This Is The Way We Go To Bed', 'calm'),
+    ('1GDFa-nEzlg', 115, 'This Is The Way We Get Dressed'),
+    ('PIWYVP6hBEM', 128, 'Scrubbity Rubbity Doo'),
+    ('K53J44ioDxI', 110, "Good Morning It's Such A Beautiful Day"),
+    ('AsZwvuUmHGU', 188, 'Put On Your Boots'),
+])
+
+add(8, 'routines', 'hi', IB, [
+    ('NL8Z-jEIa-Q', 106, 'Aloo Kachaloo crosses the road'),
+    ('2of70zlZrD4', 324, 'Getting ready for the school bus'),
+    ('CRSopnJBAmk', 108, 'Tidy up together'),
+    ('KyNbupX18Is', 122, 'Time for a bath'),
+    ('-0h_ktBkVvI', 94, 'Roz Savere: morning habits'),
+])
+
+add(8, 'routines', 'hi', SE, [
+    ('giNYn7VdSbE', 289, 'Elmo makes his bed'),
+])
+
+add(9, 'treat', 'hi', VN, [
+    ('7c_7GRcn5Ms', 299, 'Chris and Mum harvest strawberries and vegetables', 'lively'),
+    ('koiKYbjzqSU', 284, 'Chris and Mum feed the farm animals', 'lively'),
+    ('FJgf964m2vo', 256, "Vlad and Niki's first day at school", 'lively'),
+    ('PKXZZWkJM1s', 334, 'Learn school bus rules with friends', 'lively'),
+    ('mK_HTvP_whQ', 273, 'Nikita helps Vlad learn good habits', 'lively'),
+])
 
 ids=[r['id'] for r in rows]
 assert len(ids)==len(set(ids)),[i for i in ids if ids.count(i)>1]

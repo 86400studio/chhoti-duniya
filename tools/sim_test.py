@@ -54,7 +54,11 @@ SIM = """(days) => {
     }
   }
   // Direct check of the "not for her" rule: abandon one video on three separate days.
-  const probe = 'TJhfl5vdxp4'; let pc = B + (days + 1) * 864e5 + 9 * 36e5;
+  // Isolate this rule from the simulated child's past interest in any particular video.
+  const probe = c.catalog.find(v => v.cat === 3 && v.level === 1).id;
+  delete c.state().hist[probe];
+  delete c.state().hide[probe];
+  let pc = B + (days + 1) * 864e5 + 9 * 36e5;
   for (let i = 0; i < 3; i++) { window.__setAbs(pc + i * 864e5); c.sim(probe, 0.1); c.endSession(); }
   const S = c.state();
   const hideUnit = { hidden: !!(S.hide[probe] && S.hide[probe] > Date.now()), I: S.hist[probe].I, offeredAfter: c.pick(c.cfg.homeSlots, { home: true, all: true }).some(x => x.v.id === probe) };

@@ -30,11 +30,18 @@ with sync_playwright() as p:
     pg.evaluate("""()=>{const S=__cd.state(); const template=Object.values(S.days)[0];
       for(let i=1;i<=41;i++){ const key=new Date(2020,0,i,12).toISOString().slice(0,10);
         S.days[key]={...template,secs:60,cat:{1:60},lang:{hi:60,en:0},sess:[]}; }
+      S.hist.Z_qvUJo3DiM={I:1,n:4,tries:4,last:0,fin:0};
+      S.recent=['Z_qvUJo3DiM','X0M_e9Zblk8'];
       delete S.days[Object.keys(S.days)[0]]; __cd.save();}""")
     pg.reload(wait_until='domcontentloaded'); pg.wait_for_timeout(500)
     vis = lambda sel: pg.evaluate("(s)=>{const e=document.querySelector(s); return !!e && !e.hidden && getComputedStyle(e).display!=='none'}", sel)
     tray = lambda: pg.evaluate("()=>document.getElementById('tray').classList.contains('open')")
     st = lambda: pg.evaluate("()=>__fake.getPlayerState()")
+    check('retired videos stay out of the feed but retain their report titles',
+          pg.evaluate("()=>!__cd.catalog.some(v=>v.id==='Z_qvUJo3DiM') && __cd.report().includes('Laal Hara Peela colours song')"))
+    check('shelf and channel rest carry across the catalog change',
+          pg.evaluate("()=>__cd.context().banCat===1 && __cd.context().banCh==='ChuChu TV Hindi'"))
+    pg.evaluate("()=>{__cd.state().recent=[]; __cd.home();}")
     n_home = pg.locator('#row .card').count()
     check('home lists the plate plus every other allowed video', n_home > 100, n_home)
     whys = pg.evaluate("()=>__cd.pick(__cd.cfg.homeSlots,{home:true,all:true}).map(x=>x.why)")
@@ -85,7 +92,7 @@ with sync_playwright() as p:
     check('video ended', st() == 0, st()); check('end shows replay cover', vis('#cover')); check('end shows talk-back prompt', vis('#talk'), pg.inner_text('#talk'))
     check('end opens the tray', tray())
     hist = pg.evaluate("()=>__cd.state().hist")
-    check('finishing raised an interest score', any(h['I'] > 0 for h in hist.values()), hist)
+    check('finishing raised an interest score', any(h['I'] > 0 for key, h in hist.items() if key != 'Z_qvUJo3DiM'), hist)
     pg.screenshot(path=Path(tempfile.gettempdir()) / 'cd_player_ended.png')
     # home button in the tray
     pg.locator('#homeBtn').click(); pg.wait_for_timeout(300)

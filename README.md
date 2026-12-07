@@ -116,6 +116,7 @@ The tests need Python with Playwright and a Chrome binary (`CHROME=/path/to/chro
 
 ## 9. Change log
 
+- 2.0.0 (7 Dec 2026): retired all 150 previous videos and added 150 new videos (75 Hindi and 75 English) across the same nine shelves. Existing learning progress, viewing limits and reports carry forward.
 - 1.2.0 (7 Dec 2026): visible ad controls, calendar-month report downloads, and retention of older recorded days. Batch two adds 12 videos (6 Hindi and 6 English), bringing the catalog to 150.
 - 1.1.1 (16 Nov 2026): resuming after a pause now closes the tray (the real player resumes through a buffering state).
 - 1.1.0 (16 Nov 2026): full-screen player with swipe-up tray; Home lists every allowed video below the plate; calm closer guaranteed; treat never last; back gesture stays in the app; hide rule reachable after three abandons; playback errors expire after 7 days; tests and docs added.
